@@ -1,0 +1,27 @@
+{
+  "name": "zk-poker-circuits",
+  "version": "1.0.0",
+  "description": "Circom circuits for ZK Texas Hold'em on Stellar",
+  "scripts": {
+    "compile:commitment": "circom circuits/card_commitment.circom --r1cs --wasm --sym -o build/card_commitment",
+    "compile:reveal": "circom circuits/card_reveal.circom --r1cs --wasm --sym -o build/card_reveal",
+    "compile:shuffle": "circom circuits/zk_shuffle.circom --r1cs --wasm --sym -o build/zk_shuffle",
+    "compile:hand": "circom circuits/hand_compare.circom --r1cs --wasm --sym -o build/hand_compare",
+    "compile:range": "circom circuits/range_proof.circom --r1cs --wasm --sym -o build/range_proof",
+    "compile:winner": "circom circuits/hand_winner.circom --r1cs --wasm --sym -o build/hand_winner",
+    "compile:all": "npm run compile:commitment && npm run compile:reveal && npm run compile:shuffle && npm run compile:hand && npm run compile:range",
+    "setup:ptau:download": "curl -L https://storage.googleapis.com/zkevm/ptau/powersOfTau28_hez_final_16.ptau -o build/pot16_final.ptau",
+    "setup:ptau:download:comment": "Uses Hermez perpetual Powers of Tau ceremony (community-trusted, production-grade). See: https://github.com/iden3/snarkjs#7-prepare-phase-2",
+    "setup:commitment": "snarkjs groth16 setup build/card_commitment/card_commitment.r1cs build/pot16_final.ptau build/card_commitment/card_commitment.zkey && snarkjs zkey export verificationkey build/card_commitment/card_commitment.zkey build/card_commitment/vkey.json",
+    "setup:reveal": "snarkjs groth16 setup build/card_reveal/card_reveal.r1cs build/pot16_final.ptau build/card_reveal/card_reveal.zkey && snarkjs zkey export verificationkey build/card_reveal/card_reveal.zkey build/card_reveal/vkey.json",
+    "setup:shuffle": "snarkjs groth16 setup build/zk_shuffle/zk_shuffle.r1cs build/pot16_final.ptau build/zk_shuffle/zk_shuffle.zkey && snarkjs zkey export verificationkey build/zk_shuffle/zk_shuffle.zkey build/zk_shuffle/vkey.json",
+    "setup:hand": "snarkjs groth16 setup build/hand_compare/hand_compare.r1cs build/pot16_final.ptau build/hand_compare/hand_compare.zkey && snarkjs zkey export verificationkey build/hand_compare/hand_compare.zkey build/hand_compare/vkey.json",
+    "setup:range": "snarkjs groth16 setup build/range_proof/range_proof.r1cs build/pot16_final.ptau build/range_proof/range_proof.zkey && snarkjs zkey export verificationkey build/range_proof/range_proof.zkey build/range_proof/vkey.json",
+    "setup:all": "npm run setup:ptau:download && npm run setup:commitment && npm run setup:reveal && npm run setup:shuffle && npm run setup:hand && npm run setup:range"
+  },
+  "dependencies": {
+    "circomlib": "^2.0.5",
+    "circomlibjs": "^0.1.7",
+    "snarkjs": "^0.7.4"
+  }
+}
